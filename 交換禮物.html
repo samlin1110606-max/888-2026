@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕交換禮物</title>
+<meta name="claude:search" content="A Traditional Chinese Christmas gift exchange (Secret Santa) organizer page. The host sets the exchange date and budget, lists participants with gift wishes, marks pairs who should not draw each other, then draws and copies a private code message for each person; participants paste their code to reveal who they buy for. A party mode reveals the pairs one by one on a big screen, and a live number-draw mode gives each gift a number and lets people draw numbers in turn, never their own gift. Pine green and red festive look with string lights and falling snow.">
+<script>
+// ★ 用 Google 試算表同步：把 Apps Script 部署後拿到的網址（https://script.google.com/macros/s/…/exec）貼在下面的引號裡。
+// 留空的話，會改用同一個資料夾的 api.php；兩個都沒有，資料就只存在各自的裝置上。
+window.XMAS_API='https://script.google.com/macros/s/AKfycbyFX5v1Cdn1mywEoGtUY7avqjIgIVY9lbpdC3vejzHFnM3oKHqz_4dLtSoCUwIjx-S6wA/exec';
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1c15);--ink:light-dark(#11251c,#edf5f0);--mute:light-dark(#52665c,#a3bbae);--card:light-dark(#f1f6f2,#10291f);--line:light-dark(#d3e0d8,#24473a);--red:light-dark(#c8102e,#ff7782);--tab:light-dark(#0e3b2c,#1f6b4f);--btn:#c8102e;--pine:#0e3b2c;--gold:#f2c14e;--hand:"LXGW WenKai TC","Noto Sans TC",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hand);font-weight:700;line-height:1.1;margin:0}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+button:disabled{opacity:.6;cursor:default}
+.red{background:var(--btn);border-color:var(--btn);color:#fff}
+input,textarea,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+.mute{color:var(--mute)}small{font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;background:var(--pine);color:#f3faf6}
+.top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-block:28px 64px}
+.top h1{font-size:clamp(36px,7vw,52px)}
+.top p{margin-top:8px;color:#bcd6c8}
+.cd{font-family:var(--hand);display:flex;align-items:baseline;gap:8px;color:#d9eadf;font-size:18px}
+.cd b{font-size:clamp(52px,11vw,84px);line-height:.9;color:var(--gold)}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle at 20px 30px,#fff 1.6px,transparent 2.3px),radial-gradient(circle at 90px 80px,#fff 1.2px,transparent 1.9px),radial-gradient(circle at 150px 20px,#fff 2px,transparent 2.7px);background-size:180px 120px,140px 140px,220px 160px;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:30px 120px,-20px 140px,10px 160px}}
+.lights{position:absolute;left:0;right:0;bottom:0;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 4Q30 20 60 4Q90 20 120 4' fill='none' stroke='%237fa391' stroke-width='1.5'/%3E%3Cg fill='%23c9d6cf'%3E%3Crect x='13' y='9' width='4' height='5'/%3E%3Crect x='43' y='9' width='4' height='5'/%3E%3Crect x='73' y='9' width='4' height='5'/%3E%3Crect x='103' y='9' width='4' height='5'/%3E%3C/g%3E%3Cellipse cx='15' cy='20' rx='4.5' ry='6.5' fill='%23ff4d5e'/%3E%3Cellipse cx='45' cy='20' rx='4.5' ry='6.5' fill='%23f2c14e'/%3E%3Cellipse cx='75' cy='20' rx='4.5' ry='6.5' fill='%2363d6a0'/%3E%3Cellipse cx='105' cy='20' rx='4.5' ry='6.5' fill='%239fd3ff'/%3E%3C/svg%3E") repeat-x 0 0/120px 40px;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{filter:brightness(1.35) drop-shadow(0 0 5px #ffd76a)}}
+</style>
+<header class="top">
+  <div class="snow"></div>
+  <div class="wrap">
+    <div><h1>聖誕交換禮物</h1><p id="evLine">2026 聖誕交換禮物・12/25（五）・預算 NT$500</p></div>
+    <div class="cd" id="cd"><span>還有</span><b id="days">8</b><span>天交換</span></div>
+  </div>
+  <div class="lights" aria-hidden="true"></div>
+</header>
+
+<style>
+.seg{display:flex;gap:8px;padding-block:16px;flex-wrap:wrap}
+.seg a{flex:1 1 100px;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;line-height:1.3;text-align:center}
+.seg a[aria-current=page]{background:var(--tab);border-color:var(--tab);color:#fff}
+</style>
+<nav class="wrap seg" aria-label="切換"><a href="#host" id="tHost">主辦人設定</a><a href="#numbers" id="tNum">現場抽號碼</a><a href="#reveal" id="tReveal">查看我的對象</a></nav>
+
+<style>
+.sync{display:flex;align-items:center;gap:8px;margin-top:-4px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.sync::before{content:"";width:9px;height:9px;border-radius:50%;background:#2fa36b;flex:none}
+.sync.busy::before{background:var(--gold)}
+.sync.bad::before{background:var(--red)}
+.keyp{margin-bottom:20px;border:2px solid var(--gold)}
+.keyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+</style>
+<p class="wrap sync" id="sync" role="status" hidden></p>
+<div class="wrap" id="keyBar" hidden>
+  <form class="pan keyp" id="keyForm">
+    <h2>需要群組密碼</h2>
+    <p class="mute">這場交換禮物有設密碼，輸入主辦人給你的密碼就能一起查看和修改。只想看自己的對象的話，直接點「查看我的對象」就好，不用密碼。</p>
+    <div class="keyrow"><input id="keyIn" type="password" autocomplete="current-password" aria-label="群組密碼" placeholder="群組密碼"><button class="red" id="keyGo">確認</button></div>
+    <p class="err" id="keyMsg" role="status"></p>
+  </form>
+</div>
+
+<style>
+.host{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);padding-bottom:32px}
+@media(min-width:900px){.host{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.side{position:sticky;top:16px}}
+.col{display:grid;gap:20px}
+.pan{background:var(--card);border-radius:20px;padding:20px;display:grid;gap:14px}
+.pan h2{font-size:28px}
+.f2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.fl{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fl input{color:var(--ink)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-weight:700;font-size:14px;line-height:1;background:var(--btn);color:#fff;border-radius:99px;padding:7px 12px}
+#people{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 44px;gap:8px}
+.row .x{padding:0;font-size:22px;line-height:1}
+@media(max-width:560px){.rh{display:none!important}.row{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.row .w{grid-column:1/-1;grid-row:2}}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+.stackf{display:grid;gap:8px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}
+@media(max-width:560px){.ex{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ex button{grid-column:1/-1}}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding-left:16px}
+.chips li.none{border:0;background:none;padding:0}
+.chips button{border:0;background:none;min-height:40px;padding:0 14px;font-size:20px}
+.err{color:var(--red);font-weight:500;min-height:1.2em}
+</style>
+<main id="host" class="wrap host">
+  <div class="col">
+    <section class="pan">
+      <h2>活動資訊</h2>
+      <div class="f2">
+        <label class="fl">活動名稱<input id="evName" maxlength="30"></label>
+        <label class="fl">交換日期<input id="evDate" type="date"></label>
+        <label class="fl">預算上限（NT$）<input id="evBudget" type="number" min="0" max="65000" step="50" inputmode="numeric"></label>
+      </div>
+      <label class="fl">分享網址（會附在每個人的訊息裡，留空就用目前這個網址）<input id="evLink" type="url" inputmode="url" placeholder="https://你的網站/xmas/"></label>
+    </section>
+
+    <section class="pan">
+      <div class="hd"><h2>參加者</h2><span class="badge" id="cnt">6 人</span></div>
+      <p class="mute" id="sampleNote"><small>先放了範例名字，直接改成你們的就好。</small></p>
+      <div class="row rh mute" aria-hidden="true"><small>名字</small><small>想要的禮物（選填）</small></div>
+      <div id="people"></div>
+      <div class="acts"><button id="add">＋ 新增參加者</button><button id="clear">清空名單</button></div>
+      <details><summary>一次貼上很多名字</summary>
+        <div class="stackf"><textarea id="bulk" rows="3" placeholder="用逗號、頓號、空白或換行分開，例如：小明、小華、阿美"></textarea><button id="bulkAdd">加入名單</button></div>
+      </details>
+    </section>
+
+    <section class="pan">
+      <h2>不互抽</h2>
+      <p class="mute"><small>情侶、家人或室友，可以設定彼此不會抽到對方。</small></p>
+      <div class="ex"><select id="exA" aria-label="第一位"></select><span>與</span><select id="exB" aria-label="第二位"></select><button id="exAdd">加入</button></div>
+      <p class="err" id="exMsg" role="status"></p>
+      <ul class="chips" id="exList"></ul>
+    </section>
+  </div>
+
+<style>
+.draw{background:var(--pine);color:#eef7f1;text-align:center;justify-items:center}
+.draw h2{color:#fff}
+.gifts{width:min(260px,72%);height:auto}
+.lt{color:#bcd6c8}
+.big{min-height:56px;font-size:18px;font-weight:700;padding:0 28px;border-radius:16px;width:100%;max-width:380px}
+.chk{display:flex;gap:10px;align-items:flex-start;text-align:start;max-width:420px;cursor:pointer}
+.chk input{width:22px;min-height:22px;height:22px;margin-top:3px;accent-color:var(--btn);flex:none}
+.tick{font:700 clamp(24px,6vw,32px)/1.25 var(--hand);min-height:1.25em;color:var(--gold)}
+.draw .msg{color:var(--gold);font-weight:500;min-height:1.2em}
+.warn{background:light-dark(#fff0f1,#3a1218);color:var(--red);border-radius:12px;padding:10px 14px}
+.send{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.send li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:6px 6px 6px 16px}
+.send b{flex:1;font-size:18px;overflow-wrap:anywhere}
+.done{font-size:14px;color:light-dark(#1d7a4b,#6fdca5)}
+.pairs{margin:8px 0 0;padding-left:1.6em;display:grid;gap:4px}
+</style>
+  <div class="col side">
+    <section class="pan draw">
+      <svg class="gifts" viewBox="0 0 260 150" aria-hidden="true">
+        <rect x="22" y="62" width="76" height="78" rx="4" fill="#c8102e"/><rect x="16" y="50" width="88" height="18" rx="4" fill="#e0213f"/><rect x="54" y="50" width="12" height="90" fill="#f2c14e"/>
+        <ellipse cx="50" cy="42" rx="12" ry="7" fill="none" stroke="#f2c14e" stroke-width="5" transform="rotate(-20 50 42)"/><ellipse cx="70" cy="42" rx="12" ry="7" fill="none" stroke="#f2c14e" stroke-width="5" transform="rotate(20 70 42)"/>
+        <rect x="108" y="32" width="66" height="108" rx="4" fill="#f5f2ea"/><rect x="102" y="20" width="78" height="16" rx="4" fill="#fff"/><rect x="135" y="20" width="12" height="120" fill="#c8102e"/>
+        <ellipse cx="131" cy="13" rx="11" ry="6" fill="none" stroke="#c8102e" stroke-width="5" transform="rotate(-20 131 13)"/><ellipse cx="151" cy="13" rx="11" ry="6" fill="none" stroke="#c8102e" stroke-width="5" transform="rotate(20 151 13)"/>
+        <rect x="184" y="88" width="60" height="52" rx="4" fill="#f2c14e"/><rect x="179" y="78" width="70" height="14" rx="4" fill="#ffd56b"/><rect x="208" y="78" width="12" height="62" fill="#1f6b4f"/>
+        <rect x="0" y="140" width="260" height="4" rx="2" fill="#ffffff33"/>
+      </svg>
+      <h2>抽籤</h2>
+      <label class="chk"><input type="checkbox" id="cycle" checked><span>串成一個大圈<br><small class="lt">A 送 B、B 送 C……最後一位再送回第一位，派對現場一路接下去最好玩。</small></span></label>
+      <div class="tick" id="tick"></div>
+      <button class="red big" id="drawBtn">開始抽籤</button>
+      <p class="msg" id="drawMsg" role="status"></p>
+    </section>
+
+    <section class="pan" id="res" hidden>
+      <div class="hd"><h2>抽好了</h2><button id="party">派對現場揭曉</button></div>
+      <p class="warn" id="stale" hidden>名單、預算或日期改過了，下面的代碼還是舊的。請重新抽籤再傳。</p>
+      <p class="mute"><small>每個人的對象都藏在自己的代碼裡。按「複製訊息」分別私訊給每個人，對方在「查看我的對象」貼上就能看到。</small></p>
+      <ul class="send" id="send"></ul>
+      <details><summary>主辦人備查：查看全部配對</summary>
+        <p class="warn">打開就會看到所有人的對象。如果你自己也有參加，建議先別看。</p>
+        <ol class="pairs" id="pairs"></ol>
+      </details>
+    </section>
+  </div>
+</main>
+
+<style>
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.glist li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 12px;overflow-wrap:anywhere}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font:700 20px/1 var(--hand)}
+.steps{margin:0;padding-left:1.4em;display:grid;gap:4px}
+</style>
+<main id="numbers" class="wrap host" hidden>
+  <div class="col">
+    <section class="pan">
+      <h2>現場抽號碼</h2>
+      <p>每個人帶一份禮物，照下面的編號貼上號碼放在一起。派對上照順序輪流抽號碼，拿走那個號碼的禮物，不會抽到自己帶的。</p>
+      <ol class="steps mute"><li>到場時，照表幫每份禮物貼號碼</li><li>按「開始抽號碼」，手機或電腦投到大螢幕</li><li>輪到誰就按「抽！」，拿走抽到的號碼</li></ol>
+      <p class="mute"><small>名單用「主辦人設定」裡的參加者（目前 <span id="nCount">6</span> 人），也會避開「不互抽」的組合。</small></p>
+    </section>
+    <section class="pan">
+      <div class="hd"><h2>禮物編號</h2><button id="nRenum">重新編號</button></div>
+      <p class="warn" id="nStale" hidden>參加者有增減，編號跟名單對不上了，請按「重新編號」。</p>
+      <ol class="glist" id="glist"></ol>
+    </section>
+  </div>
+  <div class="col side">
+    <section class="pan draw">
+      <svg class="gifts" viewBox="0 0 260 150" aria-hidden="true" font-family="LXGW WenKai TC,Noto Sans TC,serif" font-weight="700" text-anchor="middle">
+        <circle cx="82" cy="86" r="46" fill="#f5f2ea"/><text x="82" y="102" font-size="46" fill="#c8102e">3</text>
+        <circle cx="172" cy="76" r="56" fill="#c8102e"/><text x="172" y="96" font-size="58" fill="#fff">7</text>
+        <circle cx="128" cy="120" r="26" fill="#f2c14e"/><text x="128" y="131" font-size="30" fill="#0e3b2c">1</text>
+      </svg>
+      <h2>抽號碼</h2>
+      <label class="chk"><input type="checkbox" id="nWho"><span>抽到時顯示是誰帶的<br><small class="lt">不勾的話，要拆開才知道是誰送的。</small></span></label>
+      <button class="red big" id="nStart">開始抽號碼</button>
+      <p class="msg" id="nMsg" role="status"></p>
+    </section>
+    <section class="pan" id="nRes" hidden>
+      <div class="hd"><h2>抽號結果</h2><button id="nReset">清除結果</button></div>
+      <ul class="send" id="nList"></ul>
+    </section>
+  </div>
+</main>
+
+<style>
+.rv{display:grid;gap:20px;padding-bottom:32px}
+@media(min-width:900px){.rv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.out{background:var(--pine);color:#eef7f1;border-radius:20px;padding:28px 20px;text-align:center;display:grid;justify-items:center;align-content:center;gap:6px;min-height:340px}
+.box{width:170px;height:auto;overflow:visible}
+.lid{transition:transform .9s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.out.open .lid{transform:translate(-6px,-38px) rotate(-14deg)}
+.after{display:grid;gap:6px;justify-items:center;opacity:0;transform:translateY(10px);transition:opacity .6s .45s,transform .6s .45s}
+.out.open .after{opacity:1;transform:none}
+.nm{font:700 clamp(46px,11vw,68px)/1.1 var(--hand);color:var(--gold);overflow-wrap:anywhere}
+.hi{font:700 24px/1.2 var(--hand)}
+.wish{font-size:18px;max-width:30em}
+</style>
+<main id="reveal" class="wrap rv" hidden>
+  <section class="pan">
+    <h2>查看我的對象</h2>
+    <p class="mute">把主辦人私訊給你的整段訊息（或只有代碼）貼在下面。</p>
+    <textarea id="code" rows="5" placeholder="XMAS-…" autocomplete="off" spellcheck="false" aria-label="代碼"></textarea>
+    <button class="red big" id="open">打開禮物</button>
+    <p class="err" id="rvMsg" role="status"></p>
+  </section>
+  <section class="out" id="out" aria-live="polite">
+    <svg class="box" viewBox="0 0 170 150" aria-hidden="true">
+      <rect x="20" y="62" width="130" height="84" rx="5" fill="#c8102e"/><rect x="78" y="62" width="14" height="84" fill="#f2c14e"/>
+      <g class="lid"><rect x="12" y="42" width="146" height="24" rx="5" fill="#e0213f"/><rect x="78" y="42" width="14" height="24" fill="#f2c14e"/>
+        <ellipse cx="72" cy="33" rx="15" ry="8" fill="none" stroke="#f2c14e" stroke-width="6" transform="rotate(-20 72 33)"/><ellipse cx="98" cy="33" rx="15" ry="8" fill="none" stroke="#f2c14e" stroke-width="6" transform="rotate(20 98 33)"/></g>
+    </svg>
+    <p id="rvIdle" class="lt">貼上代碼後，禮物會在這裡打開</p>
+    <div class="after" id="rvRes" hidden>
+      <p class="hi" id="rvHi"></p>
+      <p>你要送禮物給</p>
+      <p class="nm" id="rvName"></p>
+      <p class="wish" id="rvWish"></p>
+      <p class="lt" id="rvInfo"></p>
+      <p class="lt"><small>記得保密，交換那天再揭曉！</small></p>
+    </div>
+  </section>
+</main>
+
+<style>
+.stage{position:fixed;inset:0;z-index:20;background:var(--pine);color:#fff;display:grid;justify-items:center;align-content:center;gap:20px;padding:24px;text-align:center;overflow:auto}
+.stage .sx{position:absolute;top:12px;right:12px;background:transparent;color:#fff;border-color:#ffffff66}
+.stp{font:20px/1.2 var(--hand);color:#bcd6c8}
+.card{width:min(560px,88vw);height:min(340px,50vh);min-height:240px;perspective:1200px}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.card.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:24px;display:grid;align-content:center;justify-items:center;gap:6px;padding:24px}
+.front{background:#f5f2ea;color:#11251c}
+.back{background:#c8102e;color:#fff;transform:rotateY(180deg)}
+.face b{font:700 clamp(46px,12vw,88px)/1.05 var(--hand);overflow-wrap:anywhere}
+.face span{font-size:18px}
+.sb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.sb button{min-width:140px}
+.sb .ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.man{position:fixed;inset:0;z-index:30;background:#0008;display:grid;place-items:center;padding:16px}
+.man .pan{background:var(--bg);width:min(520px,100%)}
+.foot{padding-block:8px 40px}
+</style>
+<div id="stage" class="stage" role="dialog" aria-modal="true" aria-label="派對現場揭曉" hidden>
+  <button class="sx" id="stClose">關閉</button>
+  <p class="stp" id="stStep">第 1 / 6 位</p>
+  <div class="card" id="card">
+    <div class="inner">
+      <div class="face front"><span>送禮人</span><b id="stGiver"></b><span>要送禮物給……</span></div>
+      <div class="face back"><span id="stG2"></span><b id="stRec"></b><span id="stWish"></span></div>
+    </div>
+  </div>
+  <div class="sb"><button class="ghost" id="stPrev">上一步</button><button class="red big" id="stGo">揭曉</button></div>
+</div>
+
+<style>
+.turn{font:700 clamp(36px,9vw,56px)/1.1 var(--hand);overflow-wrap:anywhere}
+.turn span{font-size:.5em;color:#bcd6c8;margin-right:.3em}
+.ball{width:min(220px,52vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 10%,#f5f2ea 11%);color:#c8102e;display:grid;place-items:center;font:700 clamp(72px,20vw,120px)/1 var(--hand);box-shadow:inset -14px -18px 0 #0e3b2c22,0 12px 30px #0005}
+.ball.spin{animation:wob .22s linear infinite}
+@keyframes wob{50%{transform:rotate(9deg) scale(1.04)}}
+.from{font-size:18px;color:var(--gold);min-height:1.6em}
+</style>
+<div id="nStage" class="stage" role="dialog" aria-modal="true" aria-label="現場抽號碼" hidden>
+  <button class="sx" id="nClose">關閉</button>
+  <p class="stp" id="nStep">第 1 / 6 位</p>
+  <p class="turn"><span>輪到</span><b id="nTurn"></b></p>
+  <div class="ball" id="ball">?</div>
+  <p class="from" id="nFrom"></p>
+  <div class="sb"><button class="ghost" id="nPrev">上一位</button><button class="red big" id="nGo">抽！</button></div>
+</div>
+
+<div id="man" class="man" hidden>
+  <div class="pan">
+    <h2>手動複製</h2>
+    <p class="mute">瀏覽器不讓網頁直接複製，請長按下面的文字全選後複製。</p>
+    <textarea id="manT" rows="9" readonly aria-label="要複製的訊息"></textarea>
+    <button id="manX">好了</button>
+  </div>
+</div>
+
+<footer class="wrap foot"><p class="mute"><small id="foot">名單只存在這台裝置的瀏覽器裡，換手機或電腦要重新輸入。代碼是把對象打亂編碼，主辦人用肉眼看不出來，但它不是高強度加密。</small></p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='xmas-exchange-v1',WD='日一二三四五六';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const narrow=()=>matchMedia('(max-width:899px)').matches;
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const uid=()=>'p'+Date.now().toString(36).slice(-4)+rnd(1e9).toString(36);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAMPLE=[['小明','保溫杯或咖啡豆'],['小華','桌遊'],['阿美','香氛蠟燭'],['志豪','藍牙耳機'],['佳玲','可愛的文具'],['宗翰','']];
+const PUBLIC='';
+const fresh=()=>{const people=SAMPLE.map(([name,wish])=>({id:uid(),name,wish}));return{ev:{name:'2026 聖誕交換禮物',date:'2026-12-25',budget:500,link:PUBLIC},people,excl:[[people[0].id,people[1].id]],cycle:true,draw:null,num:null,sample:true,linkInit:true}};
+let S;
+const byId=id=>S.people.find(p=>p.id===id);
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const md=s=>{const d=parseD(s);return d?`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`:'日期未定'};
+let saveT;
+const save=()=>{if(mode!=='local')return;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+
+/* ---------- sync with api.php (falls back to this device only) ---------- */
+const API=String(window.XMAS_API||'').trim()||'api.php';
+const GASHOST=typeof google==='object'&&!!(google&&google.script&&google.script.run);
+const GOOGLE=GASHOST||/^https:\/\/script\.google(usercontent)?\.com\//.test(API);
+let APP_URL='',curView='host';
+const viewOf=h=>{h=String(h||'').replace(/^#/,'');return h==='reveal'||h==='numbers'?h:'host'};
+function gasCall(req){
+  return new Promise((res,rej)=>{
+    const t=setTimeout(()=>rej('net'),25000);
+    google.script.run
+      .withSuccessHandler(s=>{clearTimeout(t);try{res(JSON.parse(s))}catch(e){rej('bad')}})
+      .withFailureHandler(()=>{clearTimeout(t);rej('net')})
+      .apiCall(JSON.stringify(req));
+  });
+}
+let mode='local',rev=-1,outbox=[],inflight=false,KEYV='';
+const timers=new Map();
+try{KEYV=localStorage.getItem('xmas-key')||''}catch(e){}
+const busy=()=>outbox.length>0||inflight||timers.size>0;
+async function call(method,body){
+  if(GASHOST){
+    const j=await gasCall(method==='GET'?{rev,key:KEYV,wantUrl:!APP_URL}:{ops:body.ops,key:KEYV});
+    if(j&&j.url)APP_URL=j.url;
+    if(j&&j.error)throw +j.code||500;
+    if(!j||typeof j.rev!=='number')throw 'bad';
+    return j;
+  }
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),GOOGLE?20000:8000);
+  try{
+    let res;
+    if(GOOGLE){
+      /* Apps Script：不能帶自訂標頭，密碼放在網址或內文；POST 用 text/plain 避開預檢 */
+      res=method==='GET'
+        ?await fetch(API+(API.includes('?')?'&':'?')+'rev='+rev+'&key='+encodeURIComponent(KEYV)+'&t='+Date.now(),{cache:'no-store',signal:ctl.signal})
+        :await fetch(API,{method:'POST',cache:'no-store',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:KEYV},body))});
+    }else{
+      res=await fetch(API+(method==='GET'?'?rev='+rev:''),{method,cache:'no-store',signal:ctl.signal,headers:{'Content-Type':'application/json','X-Key':encodeURIComponent(KEYV)},body:body?JSON.stringify(body):undefined});
+    }
+    if(!res.ok)throw res.status;
+    const j=await res.json();
+    if(j&&j.error)throw +j.code||500;
+    if(!j||typeof j.rev!=='number')throw 'bad';
+    return j;
+  }finally{clearTimeout(t)}
+}
+function status(s){
+  const el=$('sync');if(mode!=='server'){el.hidden=true;return}
+  el.hidden=false;el.className='wrap sync'+(s==='saving'?' busy':s==='ok'?'':' bad');
+  el.textContent={ok:'已同步，大家的修改會自動更新',saving:'儲存中…',err:'連不上伺服器，稍後自動重試',key:'需要群組密碼',rej:'有一筆修改沒存成功，已重新載入最新資料'}[s]||'';
+  $('keyBar').hidden=s!=='key'||curView==='reveal';
+}
+function queue(op){
+  if(mode!=='server'){save();return}
+  const k=op.p.join('/');
+  outbox=outbox.filter(o=>{const ok=o.p.join('/');return ok!==k&&!ok.startsWith(k+'/')});
+  outbox.push(op);flush();
+}
+const setOp=(p,v)=>queue({p,v});
+const delOp=p=>queue({p,d:1});
+function typed(p,v){
+  if(mode!=='server'){save();return}
+  const k=p.join('/');clearTimeout(timers.get(k));
+  timers.set(k,setTimeout(()=>{timers.delete(k);setOp(p,v)},400));
+}
+async function flush(){
+  if(inflight||!outbox.length)return;
+  inflight=true;const ops=outbox;outbox=[];status('saving');
+  try{
+    const r=await call('POST',{ops});
+    inflight=false;
+    if(!busy()){rev=r.rev;applyDoc(r.state)}
+    status('ok');flush();
+  }catch(e){
+    inflight=false;
+    if(e===400||e===413){status('rej');rev=-1;poll();return}
+    outbox=ops.concat(outbox);status(e===401?'key':'err');
+    if(e!==401)setTimeout(flush,3000);
+  }
+}
+async function poll(){
+  if(mode!=='server'||busy()||document.hidden)return;
+  try{
+    const r=await call('GET');
+    if(!r.same&&!busy()){rev=r.rev;applyDoc(r.state)}
+    status('ok');
+  }catch(e){status(e===401?'key':'err')}
+}
+function fromDoc(doc){
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+  const people=Object.entries(obj(doc.people)).filter(([,p])=>p&&typeof p==='object').map(([id,p])=>({id,name:String(p.name??''),wish:String(p.wish??''),t:+p.t||0})).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
+  const excl=Object.keys(obj(doc.excl)).map(k=>k.split('|')).filter(x=>x.length===2);
+  const draw=doc.draw&&typeof doc.draw==='object'&&!Array.isArray(doc.draw)&&Array.isArray(doc.draw.list)?doc.draw:null;
+  if(draw)draw.sent=obj(draw.sent);
+  const num=doc.num&&typeof doc.num==='object'&&!Array.isArray(doc.num)&&Array.isArray(doc.num.list)?doc.num:null;
+  return{ev:Object.assign({name:'',date:'',budget:0,link:''},obj(doc.ev)),people,excl,cycle:doc.cycle!==false,draw,num,nWho:!!doc.nWho,sample:false,linkInit:true};
+}
+let lastDraw='';
+function applyDoc(doc){
+  S=fromDoc(doc||{});
+  try{
+    for(const k of['name','date','budget','link']){const el=$('ev'+k[0].toUpperCase()+k.slice(1));if(el!==document.activeElement&&String(el.value)!==String(S.ev[k]??''))el.value=S.ev[k]??''}
+    const ids=S.people.map(p=>p.id).join(),shown=[...$('people').children].map(r=>r.dataset.id).join();
+    if(ids!==shown){
+      const a=document.activeElement,row=a&&a.closest?a.closest('#people .row'):null;
+      const keep=row&&{id:row.dataset.id,c:a.className,v:a.value,s:a.selectionStart,e:a.selectionEnd};
+      people();
+      if(keep){const el=$('people').querySelector(`.row[data-id="${CSS.escape(keep.id)}"] .${keep.c}`);if(el){el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.e)}catch(e){}}}
+    }else for(const p of S.people){
+      const r=$('people').querySelector(`.row[data-id="${CSS.escape(p.id)}"]`);if(!r)continue;
+      for(const[c,f]of[['n','name'],['w','wish']]){const el=r.querySelector('.'+c);if(el!==document.activeElement&&el.value!==p[f])el.value=p[f]}
+    }
+    count();excl(true);
+    $('cycle').checked=S.cycle;$('nWho').checked=S.nWho;
+    const ds=JSON.stringify(S.draw);if(ds!==lastDraw){lastDraw=ds;results()}else if(S.draw)$('stale').hidden=sig()===S.draw.sig;
+    drawLabel();nums();
+    if(curView==='reveal')headFound();else head(S.ev);
+  }catch(e){console.error(e)}
+}
+$('keyForm').addEventListener('submit',async e=>{
+  e.preventDefault();KEYV=$('keyIn').value;
+  try{localStorage.setItem('xmas-key',KEYV)}catch(e2){}
+  try{const r=await call('GET');rev=r.rev;applyDoc(r.state);$('keyIn').value='';$('keyMsg').textContent='';status('ok');flush()}
+  catch(e2){$('keyMsg').textContent=e2===401?'密碼不對，再試一次。':'連不上伺服器，稍後再試。'}
+});
+addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+function load(d){
+  if(d&&d.state&&Array.isArray(d.state.people))return d.state;
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.people))return s}catch(e){}
+  return fresh();
+}
+
+/* ---------- code: obfuscated, Crockford base32 ---------- */
+const AL='0123456789ABCDEFGHJKMNPQRSTVWXYZ',te=new TextEncoder();
+const seedOf=n=>Math.imul(n+1,2654435761)^0x5EED17;
+function ks(seed,n){let a=seed>>>0;const o=[];for(let i=0;i<n;i++){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);o.push((t^(t>>>14))&255)}return o}
+function b32(bytes){let bits=0,val=0,out='';for(const x of bytes){val=(val<<8)|x;bits+=8;while(bits>=5){out+=AL[(val>>>(bits-5))&31];bits-=5}val&=(1<<bits)-1}if(bits>0)out+=AL[(val<<(5-bits))&31];return out}
+function unb32(s){let bits=0,val=0;const out=[];for(const ch of s){const v=AL.indexOf(ch);if(v<0)return null;val=(val<<5)|v;bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8;val&=(1<<bits)-1}}return out}
+function enc(o){
+  const str=s=>{const b=[...te.encode([...String(s)].slice(0,40).join(''))];return[b.length,...b]};
+  const body=[1,(o.b>>8)&255,o.b&255,o.m,o.d,...str(o.g),...str(o.r),...str(o.w)];
+  body.push(body.reduce((s,x)=>s+x,0)&255);
+  const nonce=rnd(256),k=ks(seedOf(nonce),body.length);
+  return 'XMAS-'+b32([nonce,...body.map((x,i)=>x^k[i])]).match(/.{1,4}/g).join('-');
+}
+function dec(text){
+  const t=String(text).toUpperCase();
+  const ms=t.match(/XMAS(?:\s*-\s*[0-9A-Z]{1,4})+/g);
+  const raw=(ms?ms.sort((a,b)=>b.length-a.length)[0].slice(4):t.replace(/[^0-9A-Z]/g,'').replace(/^XMAS/,'')).replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  const all=unb32(raw);if(!all||all.length<10)return null;
+  const k=ks(seedOf(all[0]),all.length-1),b=all.slice(1).map((v,i)=>v^k[i]);
+  if(b[0]!==1)return null;
+  const sum=b.slice(0,-1).reduce((s,v)=>s+v,0)&255;if(sum!==b[b.length-1])return null;
+  let p=5;const td=new TextDecoder('utf-8',{fatal:true});
+  const rd=()=>{const L=b[p++];if(L==null||p+L>b.length-1)throw 0;const s=td.decode(new Uint8Array(b.slice(p,p+L)));p+=L;return s};
+  try{const g=rd(),r=rd(),w=rd();if(p!==b.length-1)return null;return{g,r,w,b:(b[1]<<8)|b[2],m:b[3],d:b[4]}}catch(e){return null}
+}
+
+/* ---------- header ---------- */
+function head(e){
+  const cd=$('cd');
+  if(!e){$('evLine').textContent='貼上代碼，看看你抽到誰';cd.hidden=true;return}
+  $('evLine').textContent=[e.name,md(e.date),`預算 NT$${e.budget||0}`].filter(Boolean).join('・');
+  const d=parseD(e.date),t=new Date();t.setHours(0,0,0,0);
+  if(!d){cd.hidden=true;return}
+  cd.hidden=false;const n=Math.round((d-t)/864e5);
+  cd.children[0].textContent=n>0?'還有':n===0?'':'已過';
+  $('days').textContent=n===0?'今天':Math.abs(n);
+  cd.children[2].textContent=n>0?'天交換':n===0?'交換！':'天';
+}
+
+/* ---------- event ---------- */
+function evIn(){const e=S.ev;$('evName').value=e.name||'';$('evDate').value=e.date||'';$('evBudget').value=e.budget??'';$('evLink').value=e.link||''}
+for(const k of['name','date','budget','link']){
+  $('ev'+k[0].toUpperCase()+k.slice(1)).addEventListener('input',ev=>{let v=ev.target.value;if(k==='budget')v=Math.max(0,Math.min(65000,Math.round(+v||0)));S.ev[k]=v;head(S.ev);changed();typed(['ev',k],v)});
+}
+
+/* ---------- people ---------- */
+function people(){
+  $('people').innerHTML=S.people.map(p=>`<div class="row" data-id="${esc(p.id)}"><input class="n" maxlength="20" placeholder="名字" aria-label="名字" value="${esc(p.name)}"><input class="w" maxlength="40" placeholder="想要的禮物（選填）" aria-label="想要的禮物" value="${esc(p.wish)}"><button class="x" aria-label="刪除這位">×</button></div>`).join('');
+  count();
+}
+function count(){$('cnt').textContent=S.people.length+' 人';const sn=$('sampleNote');sn.hidden=!S.sample&&S.people.length>0;sn.firstElementChild.textContent=S.sample?'先放了範例名字，直接改成你們的就好。':'還沒有人，按「新增參加者」，或請朋友打開這個網址自己加名字。'}
+$('people').addEventListener('input',e=>{
+  const r=e.target.closest('.row'),p=r&&byId(r.dataset.id);if(!p)return;
+  const f=e.target.classList.contains('n')?'name':'wish';p[f]=e.target.value;typed(['people',p.id,f],p[f]);
+  S.sample=false;count();changed();
+});
+$('people').addEventListener('change',e=>{if(e.target.classList.contains('n'))excl()});
+$('people').addEventListener('click',e=>{
+  const b=e.target.closest('.x');if(!b)return;const id=b.closest('.row').dataset.id;
+  for(const x of S.excl)if(x.includes(id))delOp(['excl',x.join('|')]);
+  S.people=S.people.filter(p=>p.id!==id);S.excl=S.excl.filter(x=>!x.includes(id));S.sample=false;people();excl();changed();delOp(['people',id]);
+});
+$('add').addEventListener('click',()=>{
+  if(S.people.length>=60)return;const p={id:uid(),name:'',wish:'',t:Date.now()};S.people.push(p);people();excl();changed();setOp(['people',p.id],{name:'',wish:'',t:p.t});
+  $('people').lastElementChild.querySelector('.n').focus();
+});
+$('bulkAdd').addEventListener('click',()=>{
+  const names=$('bulk').value.split(/[,，、;；\s]+/).map(s=>s.trim().slice(0,20)).filter(Boolean);if(!names.length)return;
+  if(S.sample){S.people=[];S.excl=[]}
+  let i=0;for(const name of names){if(S.people.length>=60)break;const p={id:uid(),name,wish:'',t:Date.now()+i++};S.people.push(p);setOp(['people',p.id],{name,wish:'',t:p.t})}
+  $('bulk').value='';S.sample=false;people();excl();changed();
+});
+function twice(btn,msg,fn){
+  const orig=btn.textContent;let armed=0,t;
+  btn.addEventListener('click',()=>{
+    if(armed){clearTimeout(t);armed=0;btn.textContent=orig;btn.classList.remove('red');fn();return}
+    armed=1;btn.textContent=msg;btn.classList.add('red');
+    t=setTimeout(()=>{armed=0;btn.textContent=orig;btn.classList.remove('red')},4000);
+  });
+}
+twice($('clear'),'再按一次清空',()=>{S.people=[];S.excl=[];S.sample=false;people();excl();changed();setOp(['people'],{});setOp(['excl'],{})});
+
+/* ---------- exclusions ---------- */
+let lastEx='';
+function excl(remote){
+  const named=S.people.filter(p=>p.name.trim());
+  const ek=JSON.stringify([named.map(p=>[p.id,p.name]),S.excl]);if(remote&&ek===lastEx)return;lastEx=ek;
+  const opts=named.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  const a=$('exA').value,b=$('exB').value;
+  $('exA').innerHTML=opts;$('exB').innerHTML=opts;
+  if(byId(a))$('exA').value=a;
+  if(byId(b))$('exB').value=b;else if(named.length>1)$('exB').selectedIndex=1;
+  S.excl=S.excl.filter(([x,y])=>byId(x)&&byId(y));
+  $('exList').innerHTML=S.excl.map(([x,y],i)=>`<li>${esc(byId(x).name||'未命名')} 與 ${esc(byId(y).name||'未命名')}<button data-i="${i}" aria-label="移除這組">×</button></li>`).join('')||'<li class="none mute"><small>還沒有設定</small></li>';
+}
+$('exAdd').addEventListener('click',()=>{
+  const a=$('exA').value,b=$('exB').value;
+  if(!a||!b||a===b){$('exMsg').textContent='請選兩個不同的人';return}
+  $('exMsg').textContent='';
+  if(S.excl.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))return;
+  S.excl.push([a,b]);excl();changed();setOp(['excl',a+'|'+b],1);
+});
+$('exList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=S.excl.splice(+b.dataset.i,1)[0];excl();changed();if(x)delOp(['excl',x.join('|')])});
+$('cycle').addEventListener('change',e=>{S.cycle=e.target.checked;setOp(['cycle'],S.cycle)});
+
+/* ---------- draw ---------- */
+const sig=()=>JSON.stringify([S.people.map(p=>[p.id,p.name.trim(),p.wish.trim()]),S.excl,+S.ev.budget||0,S.ev.date]);
+function changed(){save();if(S.draw)$('stale').hidden=sig()===S.draw.sig;$('drawMsg').textContent='';nums()}
+function check(){
+  const ps=S.people.map(p=>p.name.trim());
+  if(ps.some(n=>!n))return'有參加者還沒填名字';
+  if(ps.length<3)return'至少要 3 個人才能交換';
+  const seen=new Set;for(const n of ps){if(seen.has(n))return`「${n}」重複了，加個姓氏或暱稱區分一下`;seen.add(n)}
+  return'';
+}
+function solve(ids,bad,cyc){
+  const n=ids.length;
+  if(cyc)for(let t=0;t<5000;t++){const o=shuffle(ids);if(o.every((g,i)=>!bad(g,o[(i+1)%n])))return Object.fromEntries(o.map((g,i)=>[g,o[(i+1)%n]]))}
+  for(let t=0;t<20000;t++){const p=shuffle(ids);if(ids.every((g,i)=>!bad(g,p[i])))return Object.fromEntries(ids.map((g,i)=>[g,p[i]]))}
+  return null;
+}
+function chain(ids,map){const seen=new Set,o=[];for(const s of ids){let g=s;while(!seen.has(g)){seen.add(g);o.push(g);g=map[g]}}return o}
+function spin(){
+  return new Promise(res=>{
+    const names=S.people.map(p=>p.name.trim()),tk=$('tick');
+    if(reduce){res();return}
+    $('drawBtn').disabled=true;let n=0;
+    const iv=setInterval(()=>{tk.textContent=names[rnd(names.length)]+' → '+names[rnd(names.length)];if(++n>18){clearInterval(iv);tk.textContent='';$('drawBtn').disabled=false;res()}},70);
+  });
+}
+const drawLabel=()=>{$('drawBtn').textContent=S.draw?'重新抽籤':'開始抽籤'};
+let armed=0,armT;
+$('drawBtn').addEventListener('click',async()=>{
+  const err=check();if(err){$('drawMsg').textContent=err;return}
+  if(S.draw&&!armed){armed=1;$('drawBtn').textContent='再按一次重抽（已傳的代碼會作廢）';armT=setTimeout(()=>{armed=0;drawLabel()},4000);return}
+  clearTimeout(armT);armed=0;
+  const ids=S.people.map(p=>p.id);
+  const ex=new Set(S.excl.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
+  const bad=(g,r)=>g===r||ex.has(g+'|'+r);
+  S.cycle=$('cycle').checked;
+  const map=solve(ids,bad,S.cycle);
+  if(!map){drawLabel();$('drawMsg').textContent='不互抽的條件太多，排不出來，刪掉幾組再試試。';return}
+  $('drawMsg').textContent='';
+  await spin();
+  const loop=chain([ids[0]],map).length===ids.length;
+  const ev={name:S.ev.name,date:S.ev.date,budget:+S.ev.budget||0};
+  const d=parseD(ev.date)||new Date(2026,11,25);
+  const snap=Object.fromEntries(S.people.map(p=>[p.id,{name:p.name.trim(),wish:p.wish.trim()}]));
+  const codes={};
+  for(const g of ids){const r=snap[map[g]];codes[g]=enc({g:snap[g].name,r:r.name,w:r.wish,b:ev.budget,m:d.getMonth()+1,d:d.getDate()})}
+  S.draw={map,order:chain(shuffle(ids),map),list:ids,snap,codes,ev,sent:{},sig:sig()};setOp(['draw'],S.draw);lastDraw=JSON.stringify(S.draw);
+  save();results();drawLabel();
+  $('drawMsg').textContent=S.cycle&&!loop?'條件太多串不成一個大圈，已改用一般配對。':'抽好了！';
+  if(narrow())$('res').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+});
+
+/* ---------- results ---------- */
+function results(){
+  const D=S.draw;$('res').hidden=!D;if(!D)return;
+  $('stale').hidden=sig()===D.sig;
+  $('send').innerHTML=D.list.map(id=>`<li><b>${esc(D.snap[id].name)}</b><span class="done"${D.sent[id]?'':' hidden'}>已複製</span><button data-id="${esc(id)}">複製訊息</button></li>`).join('');
+  $('pairs').innerHTML=D.order.map(id=>`<li>${esc(D.snap[id].name)} 送給 ${esc(D.snap[D.map[id]].name)}</li>`).join('');
+}
+function message(id){
+  const D=S.draw,e=D.ev,link=(S.ev.link||'').trim();
+  const url=/^https:\/\/\S+$/.test(link)?link.replace(/#.*$/,'')+'#reveal':APP_URL?APP_URL.replace(/#.*$/,'')+'#reveal':!GASHOST&&/^https?:$/.test(location.protocol)&&mode==='server'?location.href.replace(/#.*$/,'')+'#reveal':'';
+  return `🎄 ${e.name||'聖誕交換禮物'}\n嗨 ${D.snap[id].name}！這是你的秘密代碼：\n${D.codes[id]}\n\n${url?`打開 ${url}\n點`:'打開交換禮物網頁，點'}「查看我的對象」，把這整段訊息貼上去，就會看到你要送禮的人。\n預算 NT$${e.budget} 以內，${md(e.date)} 交換。\n請保密喔！`;
+}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){
+    try{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e2){return false}
+  }
+}
+function manual(text){$('manT').value=text;$('man').hidden=false;$('manT').focus();$('manT').select()}
+$('manX').addEventListener('click',()=>{$('man').hidden=true});
+$('send').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,text=message(id);
+  const ok=await copy(text);
+  if(!ok){manual(text)}
+  S.draw.sent[id]=1;save();setOp(['draw','sent',id],1);lastDraw=JSON.stringify(S.draw);b.previousElementSibling.hidden=false;
+  if(ok){b.textContent='已複製';setTimeout(()=>{b.textContent='複製訊息'},1600)}
+});
+
+/* ---------- party stage ---------- */
+let st={i:0,on:false};
+function paint(){
+  const D=S.draw,o=D.order,n=o.length,g=D.snap[o[st.i]];
+  $('stStep').textContent=`第 ${st.i+1} / ${n} 位`;
+  $('stGiver').textContent=g.name;
+  if(st.on){const r=D.snap[D.map[o[st.i]]];$('stG2').textContent=g.name+' 送給';$('stRec').textContent=r.name;$('stWish').textContent=r.wish?'願望：'+r.wish:''}
+  $('card').classList.toggle('on',st.on);
+  $('stGo').textContent=st.on?(st.i<n-1?'下一位':'完成'):'揭曉';
+  $('stPrev').disabled=st.i===0&&!st.on;
+}
+function openStage(){if(!S.draw)return;st={i:0,on:false};$('stage').hidden=false;document.body.style.overflow='hidden';paint();$('stGo').focus()}
+function closeStage(){$('stage').hidden=true;document.body.style.overflow='';$('party').focus()}
+function go(){const n=S.draw.order.length;if(!st.on)st.on=true;else if(st.i<n-1){st.i++;st.on=false}else{closeStage();return}paint()}
+function back(){if(st.on)st.on=false;else if(st.i>0){st.i--;st.on=true}paint()}
+$('party').addEventListener('click',openStage);
+$('stGo').addEventListener('click',go);
+$('stPrev').addEventListener('click',back);
+$('stClose').addEventListener('click',closeStage);
+document.addEventListener('keydown',e=>{
+  if(!$('man').hidden&&e.key==='Escape'){$('man').hidden=true;return}
+  if(!$('nStage').hidden){if(e.key==='Escape')closeN();else if(e.key==='ArrowRight')goN();else if(e.key==='ArrowLeft')backN();return}
+  if($('stage').hidden)return;
+  if(e.key==='Escape')closeStage();else if(e.key==='ArrowRight')go();else if(e.key==='ArrowLeft')back();
+});
+
+/* ---------- live number draw ---------- */
+const sig2=()=>S.people.map(p=>p.id).sort().join();
+const nm=id=>(byId(id)?.name||'').trim()||S.num?.names?.[id]||'未命名';
+function numbering(){
+  const ids=S.people.map(p=>p.id),sh=shuffle(ids);
+  S.num={gift:Object.fromEntries(sh.map((id,i)=>[id,i+1])),names:Object.fromEntries(S.people.map(p=>[p.id,p.name.trim()])),list:ids,order:null,take:null,step:0,sig:sig2()};
+  save();setOp(['num'],S.num);nums();
+}
+function nums(){
+  $('nCount').textContent=S.people.length;
+  const N=S.num;$('nStale').hidden=!N||N.sig===sig2();if(!rArm)rLabel();
+  if(!N){$('glist').innerHTML='<li class="mute">還沒有編號，按上面的「產生編號」。</li>';$('nRes').hidden=true;$('nStart').textContent='開始抽號碼';return}
+  $('glist').innerHTML=Object.entries(N.gift).sort((a,b)=>a[1]-b[1]).map(([id,n])=>`<li><span class="num">${n}</span><span>${esc(nm(id))} 帶的</span></li>`).join('');
+  const n=N.list.length,step=N.step||0;
+  $('nStart').textContent=!N.order||step===0?'開始抽號碼':step<n?`繼續抽（已抽 ${step} / ${n}）`:'再看一次結果';
+  $('nRes').hidden=!N.order;
+  if(N.order)$('nList').innerHTML=N.order.map((id,i)=>`<li><b>${esc(nm(id))}</b>${i<step?`<span class="mute">拿</span><span class="num">${N.take[id]}</span>`:'<span class="mute">還沒抽</span>'}</li>`).join('');
+}
+let rArm=0,rT;
+const rLabel=()=>{$('nRenum').textContent=S.num?'重新編號':'產生編號';$('nRenum').classList.remove('red')};
+$('nRenum').addEventListener('click',()=>{
+  if(S.num&&!rArm){rArm=1;$('nRenum').textContent='再按一次重新編號';$('nRenum').classList.add('red');rT=setTimeout(()=>{rArm=0;rLabel()},4000);return}
+  clearTimeout(rT);rArm=0;$('nMsg').textContent='';numbering();rLabel();
+});
+twice($('nReset'),'再按一次清除',()=>{if(!S.num)return;S.num.order=null;S.num.take=null;S.num.step=0;save();setOp(['num'],S.num);nums()});
+$('nWho').addEventListener('change',e=>{S.nWho=e.target.checked;save();setOp(['nWho'],S.nWho)});
+$('nStart').addEventListener('click',()=>{
+  const err=check();if(err){$('nMsg').textContent=err;return}
+  if(!S.num)numbering();
+  if(S.num.sig!==sig2()){$('nMsg').textContent='參加者有增減，請先按「重新編號」。';return}
+  $('nMsg').textContent='';
+  const N=S.num;
+  if(!N.order){
+    const ids=N.list,ex=new Set(S.excl.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
+    const map=solve(ids,(g,r)=>g===r||ex.has(g+'|'+r),false)||solve(ids,(g,r)=>g===r,false);
+    N.take=Object.fromEntries(ids.map(id=>[id,N.gift[map[id]]]));N.order=shuffle(ids);N.step=0;save();setOp(['num'],N);nums();
+  }
+  openN();
+});
+let nv={i:0,on:false,spin:0};
+function openN(){const N=S.num,n=N.order.length;nv={i:N.step>=n?0:N.step,on:false,spin:0};nv.on=N.step>nv.i;$('nStage').hidden=false;document.body.style.overflow='hidden';paintN();$('nGo').focus()}
+function closeN(){$('nStage').hidden=true;document.body.style.overflow='';nums();$('nStart').focus()}
+function paintN(){
+  const N=S.num,n=N.order.length,id=N.order[nv.i];
+  $('nStep').textContent=`第 ${nv.i+1} / ${n} 位`;
+  $('nTurn').textContent=nm(id);
+  $('ball').textContent=nv.on?N.take[id]:'?';
+  const owner=nv.on&&$('nWho').checked?Object.keys(N.gift).find(k=>N.gift[k]===N.take[id]):null;
+  $('nFrom').textContent=owner?`${nm(owner)} 帶來的禮物`:'';
+  $('nGo').textContent=nv.on?(nv.i<n-1?'下一位':'完成'):'抽！';
+  $('nPrev').disabled=nv.i===0;
+}
+function goN(){
+  if(nv.spin)return;const N=S.num,n=N.order.length;
+  if(!nv.on){
+    const fin=()=>{nv.spin=0;$('ball').classList.remove('spin');nv.on=true;N.step=Math.max(N.step,nv.i+1);save();setOp(['num','step'],N.step);paintN()};
+    if(reduce){fin();return}
+    nv.spin=1;$('ball').classList.add('spin');$('nFrom').textContent='';let k=0;
+    const iv=setInterval(()=>{$('ball').textContent=1+rnd(n);if(++k>16){clearInterval(iv);fin()}},70);
+    return;
+  }
+  if(nv.i<n-1){nv.i++;nv.on=N.step>nv.i;paintN()}else closeN();
+}
+function backN(){if(nv.spin||nv.i===0)return;nv.i--;nv.on=true;paintN()}
+$('nGo').addEventListener('click',goN);
+$('nPrev').addEventListener('click',backN);
+$('nClose').addEventListener('click',closeN);
+
+/* ---------- reveal ---------- */
+let found=null;
+$('open').addEventListener('click',()=>{
+  const v=$('code').value,r=dec(v),out=$('out');
+  if(!r){$('rvMsg').textContent=v.trim()?'這組代碼讀不出來，請確認有完整貼上（從 XMAS- 開頭到最後一段）。':'先貼上代碼喔。';return}
+  $('rvMsg').textContent='';found=r;
+  $('rvHi').textContent=`嗨 ${r.g}！`;
+  $('rvName').textContent=r.r;
+  $('rvWish').textContent=r.w?`TA 的願望：${r.w}`:'TA 沒有寫願望，自由發揮吧！';
+  $('rvInfo').textContent=`預算 NT$${r.b} 以內・${r.m}/${r.d} 交換`;
+  $('rvIdle').hidden=true;$('rvRes').hidden=false;
+  out.classList.remove('open');void out.offsetWidth;out.classList.add('open');
+  headFound();
+  if(narrow())out.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+});
+function headFound(){
+  if(!found){head(null);return}
+  const t=new Date();let y=t.getFullYear();
+  if(new Date(y,found.m-1,found.d)<new Date(y,t.getMonth(),t.getDate()-60))y++;
+  head({name:'',date:`${y}-${String(found.m).padStart(2,'0')}-${String(found.d).padStart(2,'0')}`,budget:found.b});
+}
+
+/* ---------- routing & boot ---------- */
+function route(){
+  const v=curView;
+  for(const[k,t]of[['host','tHost'],['numbers','tNum'],['reveal','tReveal']]){$(k).hidden=v!==k;if(v===k)$(t).setAttribute('aria-current','page');else $(t).removeAttribute('aria-current')}
+  if(v==='reveal')headFound();else head(S.ev);
+  if(v==='numbers'){if(!S.num&&S.people.length&&mode==='local')numbering();else nums()}
+  if(mode==='server')$('keyBar').hidden=$('sync').textContent!=='需要群組密碼'||v==='reveal';
+}
+if(GASHOST){
+  /* 在 Apps Script 裡，網頁跑在 iframe：分頁切換改用 google.script.history，網址上的 #reveal 也能直接打開 */
+  document.querySelector('.seg').addEventListener('click',e=>{
+    const a=e.target.closest('a');if(!a)return;e.preventDefault();
+    curView=viewOf(a.getAttribute('href'));
+    try{google.script.history.push(null,{},curView==='host'?'':curView)}catch(e2){}
+    if(S)route();
+  });
+  try{google.script.history.setChangeHandler(e=>{curView=viewOf(e.location&&e.location.hash);if(S)route()})}catch(e){}
+}else{
+  curView=viewOf(location.hash);
+  addEventListener('hashchange',()=>{curView=viewOf(location.hash);route()});
+}
+function render(){
+  evIn();people();excl();$('cycle').checked=S.cycle!==false;$('nWho').checked=!!S.nWho;lastDraw=JSON.stringify(S.draw);drawLabel();results();nums();route();
+}
+function start(d){
+  if(d&&typeof d.code==='string')$('code').value=d.code;
+  let st='ok';
+  const where=GASHOST?new Promise(r=>{try{google.script.url.getLocation(l=>{curView=viewOf(l&&l.hash);r()})}catch(e){r()}}):Promise.resolve();
+  where.then(()=>call('GET')).then(r=>{mode='server';rev=r.rev;S=fromDoc(r.state)},e=>{
+    if(e===401){mode='server';st='key';S=fromDoc({})}
+    else{mode='local';S=load(d);if(!S.ev.link&&!S.linkInit){S.ev.link=PUBLIC;S.linkInit=true;save()}}
+  }).then(()=>{
+    render();
+    if(mode!=='server')return;
+    status(st);setInterval(poll,GOOGLE?5000:3000);
+    $('foot').textContent=(GOOGLE?'資料存在你的 Google 試算表裡，大家打開同一個網址就能一起修改，大約每 5 秒同步一次。':'資料存在你的伺服器上，大家打開同一個網址就能一起修改，大約每 3 秒同步一次。')+'秘密抽籤的代碼是打亂編碼，不是高強度加密。';
+  });
+}
+window.claude?.hot?.snapshot?.(()=>({state:S,code:$('code').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
